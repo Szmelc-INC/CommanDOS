@@ -1,4 +1,4 @@
-# CommanDOS [v1.3]
+# CommanDOS [v1.4]
 > ***A Power User Toolkit 4 Powershell by Szmelc*** \
 > ***- CommanDOS*** is an interactive CLI/TUI tool for Windows users, created in PowerShell by Szmelc.INC. \
 It allows you to create your own operating menus based on .conf files, which allow you to launch various programs, commands or administrative tools with a single click. \
@@ -22,16 +22,17 @@ It allows you to create your own operating menus based on .conf files, which all
 
 # Setup
 ## Installation / Update:
-Copy & paste into Powershell (as Administrator):
+Copy & paste into PowerShell (no Administrator needed):
 ```ps1
-irm https://raw.githubusercontent.com/Szmelc-INC/CommanDOS/refs/heads/2.0/install.ps1 | iex
+irm https://raw.githubusercontent.com/Szmelc-INC/CommanDOS/main/install.ps1 | iex
 ```
+This installs it with [Szmelc Core](https://github.com/Szmelc-INC/szmelc-core) (`szmelc install commandos`; it brings Git through winget if it is missing). Run it again, or `szmelc update commandos`, to update. Then `commandos` works in every new window; `commandos --shortcut` adds a desktop shortcut. Portable: clone the repository and run `.\main.ps1`.
 
 ---
 
 # Usage
-- Install/Update CommanDOS with Powershell command `install.ps1` (It will create path `C:\CommanDOS`, download contents of this repo there, and create a Desktop shortcut for `main.ps1`
-- Main script `main.ps1`, lists all configs from `menu/*.conf` to select, then opens up interactive menu from specified `.conf`
+- `commandos` (or `main.ps1`) lists the `.conf` files from its own `menu\` folder and from `%APPDATA%\CommanDOS\menu` (your own menus, kept across updates), then opens the menu of the one you pick.
+- `commandos FILE.conf` or `commandos DIR` opens other menus; `commandos --help`, `--version`, `--shortcut`.
 
 ### [.conf]
 `.conf` structure

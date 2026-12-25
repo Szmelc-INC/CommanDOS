@@ -1,4 +1,4 @@
-# CommanDOS [v1.3]
+# CommanDOS [v1.4]
 > ***A Power User Toolkit 4 Powershell autorstwa Szmelc*** \
 > ***- CommanDOS*** to interaktywne narzędzie CLI/TUI dla użytkowników Windows, stworzone w PowerShell przez Szmelc.INC. \
 Umożliwia ono tworzenie własnych menu operacyjnych na podstawie plików .conf, które umożliwiają uruchamianie różnych programów, poleceń lub narzędzi administracyjnych jednym kliknięciem. \
@@ -22,17 +22,18 @@ Umożliwia ono tworzenie własnych menu operacyjnych na podstawie plików .conf,
 
 # Konfiguracja
 ## Instalacja/Aktualizacja:
-Skopiuj i wklej do Powershell (jako Administrator):
+Skopiuj i wklej do PowerShell (bez uprawnień administratora):
 
 ```ps1
-irm https://raw.githubusercontent.com/Szmelc-INC/CommanDOS/refs/heads/2.0/install.ps1 | iex
+irm https://raw.githubusercontent.com/Szmelc-INC/CommanDOS/main/install.ps1 | iex
 ```
+Instaluje przez [Szmelc Core](https://github.com/Szmelc-INC/szmelc-core) (`szmelc install commandos`; brakującego Gita doinstaluje przez winget). Aktualizacja: uruchom to ponownie albo `szmelc update commandos`. Potem `commandos` działa w każdym nowym oknie; `commandos --shortcut` dodaje skrót na pulpicie. Wersja przenośna: sklonuj repozytorium i uruchom `.\main.ps1`.
 
 ---
 
 # Użycie
-- Zainstaluj/aktualizuj CommandOS za pomocą polecenia Powershell `install.ps1` (Utworzy ono ścieżkę `C:\CommanDOS`, pobierze zawartość tego repozytorium i utworzy skrót na pulpicie dla `main.ps1`
-- Główny skrypt `main.ps1`, wyświetla wszystkie konfiguracje z `menu/*.conf` do wyboru, a następnie otwiera interaktywne menu z określonego `.conf`
+- `commandos` (lub `main.ps1`) wyświetla pliki `.conf` z własnego folderu `menu\` oraz z `%APPDATA%\CommanDOS\menu` (Twoje menu, zachowane przy aktualizacjach), a potem otwiera menu wybranego.
+- `commandos PLIK.conf` lub `commandos KATALOG` otwiera inne menu; `commandos --help`, `--version`, `--shortcut`.
 
 ### [.conf]
 `.conf` struktura
