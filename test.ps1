@@ -10,11 +10,11 @@ function Enable-ExecutionPolicy {
 
 # ───── Add szmelc Global Command ────────────────────────────────────
 function Add-GlobalCommand {
-    $cmdPath = "$env:WINDIR\System32\szmelc.cmd"
+    $cmdPath = "$env:WINDIR\System32\commandos.cmd"
     $scriptPath = "$destPath\main.ps1"
     $cmdContent = "@echo off`r`nPowerShell -NoProfile -ExecutionPolicy Bypass -Command ""Start-Process PowerShell -Verb RunAs -ArgumentList '-NoProfile','-ExecutionPolicy Bypass','-File `"\""$scriptPath`\"""""
     Set-Content -Path $cmdPath -Value $cmdContent -Encoding ASCII -Force
-    Write-Host "💻 'szmelc' command added (as admin launcher)" -ForegroundColor Green
+    Write-Host "💻 'commandos' command added (as admin launcher)" -ForegroundColor Green
 }
 
 # ───── Pin to Start Menu and Taskbar ────────────────────────────────
